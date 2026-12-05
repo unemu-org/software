@@ -1,0 +1,41 @@
+# VMDisp9x, the work: what its releases share, and so what
+# unemu/media/ibm-pc/vmdisp9x says above its releases (unemupc's work files,
+# its decision-39). Every value is cited; nothing is guessed.
+#   title       README.TXT of the 2D driver package (the input of
+#               vmdisp9x-1.2025.0.119-unemu5.media.toml, pinned by SHA-256),
+#               line 1: "VMDisp9x".
+#   developers  README.TXT, "Origin": "Driver is based on Michal Necasek's
+#               VirtualBox driver" (line 33) and "QEMU support (-vga std) is
+#               from Philip Kelley driver modification" (line 48); the
+#               version resources of VMDISP9X.DLL, VMHAL9X.DLL, TRAY3D.EXE
+#               and VESAMODE.EXE: LegalCopyright "(C) 2023-2025 Jaroslav
+#               Hensl"; the source headers in the set's source archive
+#               (vmdisp9x/) name the same three.
+#   publishers  LICENSE.TXT: "Copyright (c) 2022 JHRobotics"; the version
+#               resources: CompanyName "JHRobotics".
+#   platform    README.TXT line 3: "Virtual Display driver for Windows
+#               95/98/Me".
+#   synopsis    README.TXT lines 3-11 (the supported devices) and 56-58
+#               ("DirectDraw is supported, Ring-3 driver is in separated
+#               project VMHal9x").
+#   ids         none: Wikidata has no item for VMDisp9x (search of
+#               2026-12-04), and so no MobyGames or IGDB id either.
+#   needs       none: the readme's "Minimal configuration" (lines 183-186)
+#               is for the VESA build on real hardware, not a need of the
+#               emulated machine, so it is not stated here.
+# The labels driver and open-source belong to the work. A pinned recipe
+# writes its lock's record, never this file's: an edit here reaches a
+# published set only with a new pin (docs/recipes.md).
+
+recipe = "1.0"
+
+[work]
+id = "vmdisp9x"
+
+[title]
+title = "VMDisp9x"
+publishers = ["JHRobotics"]
+developers = ["Jaroslav Hensl", "Michal Necasek", "Philip Kelley"]
+software_platform = "Windows 9x"
+labels = ["driver", "open-source"]
+synopsis = "A display driver for Windows 95, 98 and Me on virtual and VESA display adapters: Bochs VBE (VirtualBox VBoxVGA, QEMU std-vga), VMware SVGA-II, VirtualBox SVGA and any adapter with VESA BIOS Extension 2.0 or 3.0, with DirectDraw through VMHal9x."

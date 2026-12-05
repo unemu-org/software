@@ -1,0 +1,733 @@
+SPDX-License-Identifier: CC0-1.0
+
+VMDisp9x 1.2025.0.119, unemu build 5 (2D driver package) - licences of the
+files on this disk
+
+This index was compiled for the unemu media library from the files of
+vmdisp9x-1.2025.0.119-unemu5-driver-2d-dos.zip and from the source archive
+vmdisp9x-1.2025.0.119-unemu5-src.tar, both release assets of
+https://github.com/unemu-org/vmdisp9x, tag v1.2025.0.119-unemu5 (commit
+fcf1a8ea5f3592d0e8990282b1ebfcb008a76801). It is not a document of the
+authors; the index itself is dedicated to the public domain under
+CC0-1.0. Quoted notices and licence texts keep their own copyrights. The
+disk holds every file of that zip, unmodified, under its own name and in
+the archive's order; no file of the archive is left out. No program was
+run to compile this index.
+
+The package
+  UNEMU.TXT (lines 3-12) says the package is upstream's VMDisp9x
+  1.2025.0.119b 2D package with its eight driver files replaced by builds
+  of the fork. Checked byte for byte: nine files of the zip, VMHAL9X.DLL,
+  VMHAL486.DLL, VMDISP9X.DLL, TRAY3D.EXE, VESAMODE.EXE, VMDISP9X.INF,
+  README.TXT, LICENSE.TXT and VERSION.TXT, are identical to the members of
+  the same names (in lower case) in upstream's own release asset
+  vmdisp9x-1.2025.0.119b-driver-2d.zip
+  (https://github.com/JHRobotics/vmdisp9x, release v1.2025.0.119; 355886
+  bytes, SHA-256
+  e0d698a6089347a6a619ed439c092f247392fbafac6b342f4651c1380911fb23). The
+  eight driver files, BOXVMINI, QEMUMINI, VESAMINI and VMWSMINI, each .DRV
+  and .VXD, are the fork's builds: each differs from upstream's file and
+  has the size and SHA-256 that vmdisp9x/unemu/BUILD.md (lines 6-15)
+  publishes. UNEMU.TXT is the fork's own note, byte-identical to
+  vmdisp9x/unemu/package-note.txt in the source archive. These 17 files
+  are the same bytes as in the fork's previous releases,
+  v1.2025.0.119-unemu3 and v1.2025.0.119-unemu4; only UNEMU.TXT changed.
+  The zip stores upper-case 8.3 names and the time 1980-01-01 00:00 on
+  every member.
+
+The licence expression of the set is:
+MIT AND MIT-0 AND LicenseRef-SGI-B-2.0 AND Unlicense
+LicenseRef-SGI-B-2.0 is the SGI Free Software License B, Version 2.0
+(SPDX identifier SGI-B-2.0), the licence of the GLU code below; the set's
+tools do not yet accept that identifier, so the expression names it as a
+LicenseRef. Its text is the last in "The licence texts".
+
+The files
+  BOXVMINI.DRV, QEMUMINI.DRV,     the 16-bit display minidrivers
+  VESAMINI.DRV, VMWSMINI.DRV      ("Windows 9x Display Minidriver") for
+                                  Bochs VBE as in VirtualBox, QEMU
+                                  std-vga, VESA and VMware SVGA-II, built
+                                  by the fork: MIT (doubts 1 and 7); they
+                                  link no C run-time library (see "Open
+                                  Watcom")
+  BOXVMINI.VXD, QEMUMINI.VXD,     the 32-bit mini-VDDs of the same
+  VESAMINI.VXD, VMWSMINI.VXD      adapters, built by the fork: MIT
+                                  (doubts 1 and 9); VESAMINI.VXD carries
+                                  the fork's Bochs DISPI changes
+  VMHAL9X.DLL, VMHAL486.DLL       "DX/DD HAL driver for VM display": the
+                                  ring-3 DirectDraw driver of the VMHal9x
+                                  project, which holds most of the
+                                  Direct3D code (README.TXT lines 58 and
+                                  62); VMHAL486.DLL is the same library
+                                  built without its Direct3D part (doubt
+                                  2): MIT, with nocrt (MIT-0) linked in
+                                  (doubts 2 to 6); VMHAL9X.DLL also holds
+                                  code from GLU (SGI-B-2.0, see "GLU
+                                  code") and a few statements taken from
+                                  Wine (doubt 10)
+  VMDISP9X.DLL                    "VM display interface": MIT, with nocrt
+                                  (MIT-0) and regex-nocrt (Unlicense)
+                                  linked in (doubts 3 to 6)
+  TRAY3D.EXE                      "DirectX/Draw live patcher": MIT, with
+                                  nocrt (MIT-0) (doubts 3 to 6, 8)
+  VESAMODE.EXE                    "VESA driver utility": MIT, with nocrt
+                                  (MIT-0) and Microsoft's MIT sample
+                                  regdelnode.c (doubts 2 to 6, 8)
+  VMDISP9X.INF                    the installation file: MIT
+  README.TXT, LICENSE.TXT,        upstream's documents: MIT, the licence of
+  VERSION.TXT                     the upstream repository (its LICENSE)
+  UNEMU.TXT                       the fork's note on the package, with the
+                                  copyright and licence notices of its
+                                  files: MIT, the licence of the fork's
+                                  repository (its LICENSE)
+
+  The quoted program descriptions are the version resources'
+  FileDescription values; the rest is README.TXT's words and, for the
+  fork's builds and VMHAL486.DLL, UNEMU.TXT's and README.unemu.md's.
+  README.TXT (line 206) calls the .dll files 32-bit user libraries.
+
+The source archive
+  vmdisp9x-1.2025.0.119-unemu5-src.tar travels with this set as SOURCE.TAR,
+  unmodified. Its top folder, vmdisp9x-1.2025.0.119-unemu5-src/, holds
+  SOURCES.txt and these trees (SOURCES.txt lines 3-11):
+    vmdisp9x/          https://github.com/unemu-org/vmdisp9x, commit
+                       fcf1a8ea5f3592d0e8990282b1ebfcb008a76801 (upstream's
+                       tag v1.2025.0.119, commit 739eb722, plus the fork's
+                       changes, README.unemu.md lines 11-77): the source of
+                       the eight .DRV and .VXD files
+    vmdisp9x/fixlink/  https://github.com/JHRobotics/fixlink, commit
+                       a2a74447daea3197255f3a4fb5cfb0c5a453dcc8
+    vmhal9x/           https://github.com/JHRobotics/vmhal9x, commit
+                       b63c7a0d059faf7426a72482d42219e8583efe01 of
+                       2025-07-29, less one file (below): the source of the
+                       five .DLL and .EXE files (doubt 6)
+    vmhal9x/fixlink/   https://github.com/JHRobotics/fixlink, commit
+                       a055481965ef37de359065091c9436cc1d4d5c5e
+    vmhal9x/nocrt/     https://github.com/JHRobotics/nocrt, commit
+                       0a09a82802ee75717ce055ea7bfafcd3584dd6b0
+    vmhal9x/regex/     https://github.com/JHRobotics/regex-nocrt, commit
+                       d50b757ac0492fcf8ecddae3dbcc4dcb2db760b1 (a fork of
+                       https://github.com/kokke/tiny-regex-c,
+                       vmhal9x/regex/README.md line 3), less one file
+                       (below)
+  Checked on 2026-12-05: vmdisp9x/ is byte-identical to the fork's commit
+  with its fixlink submodule at the commit that commit pins; the vmhal9x/
+  trees are those of the fork's previous source archives (releases
+  v1.2025.0.119-unemu3, checked then against the commits above, and
+  v1.2025.0.119-unemu4) less the two files below; the archive holds no
+  other file. Paths with line numbers below are relative to the top
+  folder.
+
+  Left out of the archive (SOURCES.txt lines 13-19; UNEMU.TXT lines
+  23-27; README.unemu.md lines 157-163):
+    vmhal9x/d3dhal_ddk.h            Microsoft's d3dhal.h from the Windows
+                                    98 DDK, "Copyright (C) 1995-1997
+                                    Microsoft Corporation.  All Rights
+                                    Reserved." (line 3 of the file in
+                                    vmhal9x at b63c7a0d), with no licence
+                                    grant. The vmhal9x build needs it
+                                    (SOURCES.txt lines 14-16); it is read
+                                    at compile time (doubt 2).
+    vmhal9x/regex/scripts/exrex.py  regex-nocrt's test script, under
+                                    AGPL-3.0-or-later. No build uses it
+                                    (SOURCES.txt lines 17-19).
+  The fork's earlier source archives held both files (README.unemu.md
+  lines 162-163); this set takes none of them. With the two files left
+  out, no file of SOURCE.TAR is under the AGPL or another copyleft
+  licence, and none is a file of Microsoft's with its "All Rights
+  Reserved" notice. (Searched on 2026-12-05: the names AGPL, LGPL and GPL
+  occur in the archive only in vmdisp9x/README.unemu.md, unemu/dist.sh,
+  unemu/package-note.txt and SOURCES.txt, the fork's texts about these
+  two files, the Wine origins below and libgcc; Microsoft's copyright
+  notices appear only as quoted in README.unemu.md and
+  unemu/package-note.txt.) A search for licence names does not find text
+  copied without its notice, so the sources' own statements of origin
+  were read as well. Some vmhal9x files hold short pieces taken from Wine
+  and its Windows 9x port Wine9x, which are under LGPL-2.1-or-later,
+  without that notice (doubt 10), and code from GLU under SGI-B-2.0 (see
+  "GLU code"). Files and comments derived from the Windows DDK without a
+  notice of their own remain in the archive: doubts 1 and 2.
+
+  So the archive is the source of the 13 programs on this disk less
+  d3dhal_ddk.h: it is not a complete source. Building VMHAL9X.DLL,
+  VMHAL486.DLL and VESAMODE.EXE from it needs that header from the
+  Windows 98 DDK: debug.c, linked into all three, includes it, and in
+  VMHAL9X.DLL also d3d.c, surface.c and the mesa3d*.c files (UNEMU.TXT
+  line 152). VMDISP9X.DLL, TRAY3D.EXE and the eight driver files do not
+  read it. The licences above oblige no source (they are not copyleft).
+  The other five files of the disk are not built from it: README.TXT,
+  LICENSE.TXT, VERSION.TXT and VMDISP9X.INF are upstream's release files
+  (SOURCES.txt lines 21-26: LICENSE.TXT is vmdisp9x/LICENSE with DOS line
+  ends; VMDISP9X.INF is vmdisp9x/vmdisp9x.inf with the DriverVer of line
+  11 filled in and its vmhal file lines enabled), and UNEMU.TXT is
+  vmdisp9x/unemu/package-note.txt (SOURCES.txt line 27).
+  vmhal9x/Makefile lines 97-108 put nocrt into every .dll and .exe file,
+  regex/re.c into VMDISP9X.DLL only and vesa/regdelnode.c into
+  VESAMODE.EXE only (line 108). vmdisp9x/README.unemu.md, section
+  "Licences" (lines 132-202), and UNEMU.TXT, "COPYRIGHT AND LICENCE
+  NOTICES" (its lists, lines 30-175, then the licence texts, lines
+  177-240), state the fork's own reading.
+
+Open Watcom: no run-time code on this disk
+  The eight driver files are built with Open Watcom v2
+  (vmdisp9x/unemu/BUILD.md lines 29-31). Upstream's .DRV files link the
+  Open Watcom C run-time library ("library clibs.lib" in each .DRV link
+  of upstream's makefile at commit 739eb722, lines 287, 355, 423 and
+  491); this release's .DRV files are built without it, and no file of
+  the package links a C run-time library (README.unemu.md lines 48-56 and
+  126-127; UNEMU.TXT lines 17-19).
+  Checked for this index:
+    - vmdisp9x/makefile: each .DRV link is "system windows dll"
+      (lines 271, 339, 407, 475), which adds Open Watcom's windows.lib, and
+      names the one further library dibeng.lib with "option
+      nodefaultlibs" (lines 286-287, 354-355, 422-423, 490-491);
+      dibeng.lib is an import library made from ddk/dibeng.lbc (lines
+      262-263). windows.lib is an import library of Windows' own modules:
+      it adds import records, no code (README.unemu.md lines 53-55;
+      UNEMU.TXT lines 89-91). Each .VXD link has "option nodefaultlibs"
+      and names no library (lines 545, 575, 597, 619). Both compiler flag
+      sets have -zls (lines 56-57). The .DRV files use the driver's own
+      drv_fmemcpy and drv_fmemset (vmdisp9x/drvlib.c lines 13-45) in
+      place of the run-time's _fmemcpy and _fmemset.
+    - The files themselves (read, not run): the module reference table
+      of each .DRV names only KERNEL and DIBENG, modules of Windows; no
+      .VXD imports a module; none of the eight files contains the text
+      "Watcom", "Sybase" or "clib". Each .DRV holds five resources of
+      type OEMBIN besides its version resource: ids 1 and 2, 98 and 194
+      bytes, made from res/config.c and res/colortab.c, and ids 3, 2003
+      and "FONTS", 76 bytes each, made from res/fonts.c and res/fonts120.c
+      (both include res/fonttmpl.c: three LOGFONT records, "Terminal",
+      "Courier" and "Helv"); makefile lines 232-259, res/boxvmini.rc lines
+      14-19 and the same lines of the other three .rc files. Each is the
+      exact size of the data its source defines; doubt 1.
+  The compiler reads Open Watcom's own headers (for example <string.h>
+  and <conio.h>, vmdisp9x/control.c line 34, palette.c line 31):
+  declarations, types and constants, as from any compiler's headers. No
+  library code is linked. So no Open Watcom code is on this disk and
+  Watcom-1.0 is not part of the expression. vmdisp9x/readdev.txt lines
+  8-10, upstream's note that the driver uses C library functions such as
+  _fmemcpy(), describes the build before this change.
+
+fixlink, a build tool
+  fixlink is "MIT No Attribution, Copyright 2024 Jaroslav Hensl"
+  (vmdisp9x/fixlink/licence.txt lines 1-3; the header of fixlink.c says
+  2023-2024). The makefiles build it for the host and run it on finished
+  files: vmdisp9x/makefile lines 32-35 and 266-267 build it, lines 89-92
+  run "fixlink -40" on each .drv and lines 566, 591, 613 and 636 "fixlink
+  -vxd32" on each .vxd; vmhal9x/Makefile lines 121-122 build it and line
+  135 runs "fixlink -shared" on VMHAL9X.DLL (and VMHAL486.DLL). Its source
+  reads a file's NE, LE or PE header, changes header fields (the expected
+  Windows version, VxD paging and flags, section flags, the PE checksum)
+  and writes the same header block back (writeback_block, fixlink.c lines
+  392-405); it is linked into no file. No fixlink code is on this disk,
+  so it adds nothing to the expression.
+
+Copyright notices
+  The MIT licence asks that its copyright notice and permission notice be
+  included in all copies or substantial portions of the software.
+  LICENSE.TXT on the disk, the MIT licence text, names only "Copyright (c)
+  2022 JHRobotics". The source headers of the files above name these
+  holders, each under the same MIT permission notice as LICENSE.TXT
+  (README.unemu.md lines 148-151: "each file's own notice applies"):
+    Copyright (c) 2012-2022 Michal Necasek         vmdisp9x/boxv.h,
+                                                   boxvint.h, and
+                                                   (2022) dibcall.c,
+                                                   dibthunk.asm, enable.c,
+                                                   init.c, minidrv.h,
+                                                   modes.c, palette.c,
+                                                   scrsw.c, sswhook.asm:
+                                                   the .DRV files, and
+                                                   the two headers also
+                                                   the BOXVMINI, QEMUMINI
+                                                   and VESAMINI .VXD
+                                                   (UNEMU.TXT lines 50-57)
+    2023 Philip Kelley                             vmdisp9x/init.c,
+                                                   modes.c, boxvint.h,
+                                                   line 4 of each, in the
+                                                   notice above (the QEMU
+                                                   support, README.TXT
+                                                   line 48): the .DRV
+                                                   files, and boxvint.h
+                                                   also the three .VXD
+                                                   above (UNEMU.TXT lines
+                                                   52-54)
+    Copyright 2012-2022, The OS/2 Museum           VMDISP9X.INF, line 7;
+                                                   the .DRV version
+                                                   resources: "Copyright",
+                                                   the copyright sign,
+                                                   "The OS/2 Museum
+                                                   2012-2025"
+                                                   (vmdisp9x/res/
+                                                   display.rcv lines
+                                                   10-12; UNEMU.TXT lines
+                                                   93-95)
+    Copyright (c) 2022-2025 Jaroslav Hensl         the vmdisp9x and vmhal9x
+                                                   sources that carry his
+                                                   notice (UNEMU.TXT lines
+                                                   58-70 and 108-131), not
+                                                   every file of the two
+                                                   trees; "(C) 2023-2025
+                                                   Jaroslav Hensl" in the
+                                                   version resources of
+                                                   the .dll and .exe files
+    Copyright 1998-2009, 2007-2009, 2007-2015,     vmdisp9x/vmware/svga*.h
+    2007-2017 and 2008-2009 VMware, Inc.           (every .VXD) and
+    (each file's own years, UNEMU.TXT lines        svga.c (VMWSMINI.VXD
+    73-84)                                         only)
+    Copyright (c) 2008-2009 Micah Dowty            vmdisp9x/vmware/pci.c
+                                                   and pci.h: pci.obj is
+                                                   linked into all four
+                                                   .VXD files
+                                                   (vmdisp9x/makefile
+                                                   lines 549, 578, 600,
+                                                   622)
+    Copyright (c) Microsoft Corporation            vmhal9x/vesa/
+                                                   regdelnode.c:
+                                                   VESAMODE.EXE
+  vmhal9x/vesa/regdelnode.c has no notice of its own; lines 6-8 name
+https://learn.microsoft.com/en-us/windows/win32/sysinfo/deleting-a-key-with-subkeys
+  and its RegDelnodeRecurse and RegDelnode, with their comment blocks, are
+  that page's sample code. The page's
+  source is in the MicrosoftDocs/win32 repository, whose code is under
+  its LICENSE-CODE: "The MIT License (MIT) Copyright (c) Microsoft
+  Corporation" (both read on 2026-12-05). vmhal9x/Makefile line 108 links
+  it into VESAMODE.EXE only. UNEMU.TXT lines 147-150 and README.unemu.md
+  lines 152-155 say the same.
+  UNEMU.TXT on the disk lists these holders with the files concerned
+  (lines 45-175), then the MIT text that goes with each MIT notice (lines
+  177-196). nocrt is "MIT No Attribution, Copyright 2022 Jaroslav Hensl"
+  (vmhal9x/nocrt/licence.txt; its file headers say 2023, nocrt_math_calc.c
+  2010-2024, UNEMU.TXT lines 133-139) and asks for no notice; regex-nocrt
+  is dedicated to the public domain under the Unlicense
+  (vmhal9x/regex/LICENSE). The fork's changes are under the fork's MIT
+  licence, in files that keep their MIT headers or, like vmdisp9x/drvlib.c
+  (upstream's file, without a header at upstream's commit 739eb722
+  either), have none (the tree's LICENSE applies). The notice that GLU's
+  licence asks for is in "The licence texts" below.
+
+GLU code (SGI-B-2.0): VMHAL9X.DLL and SOURCE.TAR
+  vmhal9x/mesa3d_matrix.c, under Jaroslav Hensl's MIT notice (lines
+  1-25), says on line 49: "/* mostly borrowed from
+  libglu/src/libutilproject.c */". That file is src/libutil/project.c of
+  GLU (https://gitlab.freedesktop.org/mesa/glu; the same lines in its tag
+  glu-9.0.3 and on its master branch, read on 2026-12-05); its lines 1-28
+  are the notice of the SGI Free Software License B, Version 2.0. These
+  functions of mesa3d_matrix.c are float versions of GLU's double ones:
+    matmultvecf()     lines 50-62     __gluMultMatrixVecd(), project.c
+                                      lines 149-161
+    matinvf()         lines 91-139    __gluInvertMatrixd(), project.c
+                                      lines 163-215 ("Contributed by
+                                      David Moore"): the 16 cofactor
+                                      lines are the same term for term
+    matmultf()        lines 141-159   __gluMultMatricesd(), project.c
+                                      lines 217-231
+    MesaUnprojectf()  lines 161-210   gluUnProject4(), project.c lines
+                                      307-345; inside "#if 0", so it is
+                                      not compiled
+  vmhal9x/mesa3d_nuked.c line 48 includes mesa3d_matrix.c, and
+  vmhal9x/Makefile line 112 links mesa3d_nuked.c into VMHAL9X.DLL only.
+  matmultvecf() and matmultf() are called from compiled code
+  (mesa3d_matrix.c lines 340, 504 and 722-751), so they are in
+  VMHAL9X.DLL; matinvf() is called only from MesaUnprojectf() (line 173),
+  so the compiler is ASSUMED to leave it out, and it is in SOURCE.TAR
+  only. The licence asks that its copyright notice, with the dates of
+  first publication, and either its permission notice or a reference to
+  http://oss.sgi.com/projects/FreeB/ be included in all copies or
+  substantial portions of the software. mesa3d_matrix.c carries neither
+  (UNEMU.TXT lines 164-166; README.unemu.md lines 176-178), so the
+  licence is part of the expression (LicenseRef-SGI-B-2.0) and this index
+  gives the notice in full, in "The licence texts" below.
+
+Doubts
+  Each records what is unclear, the evidence, and why the licence is taken
+  as stated.
+
+  1. Material derived from the Windows 9x DDK in vmdisp9x (the .DRV and
+     .VXD files, and SOURCE.TAR). Unclear: whether the headers the drivers
+     are compiled with, and the data of their resources, carry
+     Microsoft's rights, in the built files and in the source archive,
+     which carries these files verbatim. Evidence: vmdisp9x/readdev.txt
+     lines 25-26: "The ddk subdirectory contains files which are directly
+     derived from the Win9x DDK. The DDK is not used or required to build
+     this driver"; the ddk/ files (configmg.h, ddrawi.h, dibeng.def,
+     dibeng.h, dibeng.lbc, dmemmgr.h, gdidefs.h, minivdd.h, tvout.h,
+     valmode.h) carry no notice (UNEMU.TXT lines 86-91). In this release
+     ddk/ddrawi.h holds declarations only (its line 3: "DirectDraw
+     internal header for drivers: declarations only."; the unemu5 release
+     notes: its "DirectDraw SDK/DDK comment prose is gone"). ddk/gdidefs.h
+     and ddk/dibeng.h keep comments on their declarations (measured: 155
+     and 113 lines with comment text, of which 41 and 18 hold nothing
+     else),
+     most of them a few words beside a field or a constant, for example
+     dibeng.h line 16, "/* DIB width in pixels. */"; dmemmgr.h, minivdd.h,
+     tvout.h, configmg.h and valmode.h have 10 to 37 lines with comment
+     text each. vmdisp9x/cursor.h line 4: "/* from DDK98 */";
+     vmdisp9x/res/config.c line 4: "/* Typedef from Windows 3.1 DDK. */";
+     vmdisp9x/vmm.h lines 25-30: "this file is fuzzy of my own macros and
+     MSVC H header form DDK98 and H header from VMM.H from tutorial sample
+     by Bryan A. Woodruff" (also UNEMU.TXT lines 95-98 and README.unemu.md
+     lines 166-168), under Jaroslav Hensl's MIT notice (lines 3-21) and
+     with no notice of Microsoft or of Woodruff; every .vxd source
+     includes vmm.h (for example vxd_main.c line 42, vxd_lib.c line 28,
+     vxd_vdd.c line 33). res/colortab.c (lines 4-61, the Control Panel's
+     48 colours), res/config.c (lines 43-74, the default system metrics
+     and colours) and res/fonts.c and res/fonts120.c (through
+     res/fonttmpl.c, the three default fonts) are built into five
+     resources of every .DRV (vmdisp9x/makefile lines 232-259);
+     res/boxvmini.rc lines 3-5 (and the other .rc files): "Much of the
+     detail is explained in the Windows 3.x and 2.x DDKs." Whether their
+     values were taken from a DDK sample is not stated. None of these
+     files carries a notice of Microsoft. Taken as stated (MIT) because:
+     the headers, vmm.h included, declare the interface between Windows
+     and a display driver or VxD (structure layouts, constants, device
+     and service numbers, and the VMMCall macros that emit INT 20h and a
+     service number; the ordinals of DIBENG.DLL's exports in
+     vmdisp9x/ddk/dibeng.lbc), and that interface is all they put into a
+     built file; the resource data are settings in the layouts that
+     interface defines, RGB values, small numbers and three font names,
+     and the resources hold nothing else (98, 194 and 3 x 76 bytes,
+     measured); vmdisp9x/readdev.txt lines 17-19 say the driver is
+     written in C and only "by necessity similar to" the DDK samples,
+     which are written in assembly; no Microsoft code is linked:
+     dibeng.lib and windows.lib bind to the modules of Windows itself. In
+     SOURCE.TAR the comments are short documentation of the interface,
+     kept beside the declarations they explain and compiled into no file.
+     The files are distributed by upstream in its MIT repository, and the
+     archive reproduces the fork's release asset unmodified; they are
+     taken down at a rights holder's request.
+
+  2. Microsoft DDK material in vmhal9x (VMHAL9X.DLL, VMHAL486.DLL,
+     VESAMODE.EXE, and SOURCE.TAR). Unclear: whether Microsoft's rights
+     reach these files. Evidence: d3dhal_ddk.h, "Copyright (C) 1995-1997
+     Microsoft Corporation.  All Rights Reserved." (line 3 of the file in
+     vmhal9x at b63c7a0d; lines 5-6: "File: d3dhal.h", "Content: Direct3D
+     HAL include file"), is a DDK header read by VMHAL9X.DLL, VMHAL486.DLL
+     and VESAMODE.EXE (UNEMU.TXT lines 152-155; for example
+     vmhal9x/debug.c line 36 and mesa3d.c line 34 include it); it is not
+     in SOURCE.TAR (see "The source archive"). vmhal9x/ddrawi_ddk.h keeps
+     DDK comment text without a notice, and its six DEFINE_GUID lines
+     (lines 4-8 and 435: GUID_VideoPortCallbacks,
+     GUID_ColorControlCallbacks, GUID_VideoPortCaps, GUID_KernelCallbacks,
+     GUID_KernelCaps, GUID_MotionCompCallbacks) are data in VMHAL9X.DLL
+     only, each once (README.unemu.md lines 186-190, UNEMU.TXT lines
+     167-168; the six 16-byte values were also found, once each, in
+     VMHAL9X.DLL and in no other file of this disk); vmhal9x/d3d_caps.h
+     carries no notice, but its line 1 reads "/* FROM D3DMINI.C */", the
+     DDK's Direct3D mini-driver sample; vmhal9x/d3d.c line 93 includes
+     d3d_caps.h and vmhal9x/mesa3d_nuked.c line 58 includes d3d.c, so its
+     tables are compiled into the Direct3D part of VMHAL9X.DLL
+     (vmhal9x/Makefile lines 110-119); vmhal9x/mesa3d.c line 2428, "/*
+     from DDK */", heads two one-line macros (IS_OVERRIDE, GET_OVERRIDE,
+     lines 2429-2430), also in that part. ddrawi_ddk.h and d3d_caps.h are
+     in SOURCE.TAR verbatim. The vmhal9x sources also quote the DDK's
+     documentation in comments: vmhal9x/d3d.c lines 192-217 ("From DDK98:
+     Data block: Consists of interleaved D3DHAL_DRAWPRIMCOUNTS ...")
+     reproduce lines 606-628 of the left-out d3dhal_ddk.h (read in vmhal9x
+     at b63c7a0d), so part of that file's text is in SOURCE.TAR; further
+     passages are quoted in d3d.c lines 145-146, 877-881, 939-950, 1530,
+     1819-1825 and 1940-1943, x86.h lines 29-49, mesa3d.c lines
+     3351-3352, mesa3d_state.c lines 85-101, mesa3d_draw.c lines 432-436
+     and mesa3d_draw6.c lines 1456-1491, 1715-1718 and 1743-1746
+     (UNEMU.TXT lines 155-157 and README.unemu.md lines 178-179 say so).
+     These files carry the MIT notices of the vmhal9x authors.
+     VMHAL486.DLL has no Direct3D part: README.unemu.md lines 190-195 say
+     so, from the fork's static reading (UNEMU.TXT lines 38-41:
+     "vmhal486.dll taken as the same without D3DHAL";
+     vmhal9x/config.mk-sample lines 49-56 build it without D3DHAL); it
+     agrees with what the file holds (no OSMesa text, none of the GUIDs
+     of doubts 2 and 3, and 19 compiler idents "GCC: (i686-posix-dwarf-rev1
+     ...", one fewer than VMHAL9X.DLL's 20, the object count of
+     vmhal9x/Makefile less mesa3d_nuked.c), so the statement is taken as
+     true, though the build configuration upstream used is not published.
+     Taken as stated (MIT) because: d3dhal_ddk.h holds declarations only,
+     no function body and no data, and is not distributed in this set;
+     the GUIDs are interface identifiers, the numbers by which Windows
+     names these DirectDraw driver interfaces; d3d_caps.h's tables list
+     the Direct3D capability flags and texture formats the driver
+     reports, values the interface defines, chosen and edited for this
+     driver (its own notes from line 641: "missing: ..."), not program
+     logic; the two macros compute a render-state override index. In
+     SOURCE.TAR the quoted passages are comments, short excerpts of the
+     DDK's documentation kept beside the code that implements the
+     interface they describe, in files of an MIT tree, and compiled into
+     no file. d3dhal_ddk.h is left out while they stay because it is a
+     whole Microsoft header, 1961 lines, under an explicit reservation
+     ("All Rights Reserved") and with no licence grant; its longest
+     excerpt here is the 26-line comment of d3d.c. The vmhal9x repository
+     states MIT for the whole (vmhal9x/LICENSE) and distributes these
+     files in it; they are taken down at a rights holder's request.
+
+  3. The MinGW-w64 headers from Wine (the .dll and .exe files). Unclear:
+     whether the GNU Lesser General Public License reaches these files.
+     Evidence: the vmhal9x sources include the toolchain's DirectX
+     headers: <ddraw.h> and <ddrawi.h> (for example vmhal9x/blt32.c lines
+     27-28, vmhal9x/tray/tray3d.c line 7), "d3dtypes.h" and "d3dcaps.h"
+     (d3dhal_ddk.h lines 13-16, vmhal9x at b63c7a0d) and <d3d8caps.h>
+     (vmhal9x/d3d.c line 36). In MinGW-w64 these headers come from the
+     Wine project and are under LGPL-2.1 or later (ddraw.h lines 1-17:
+     "Copyright (C) the Wine project", then the GNU Lesser General Public
+     License notice; ddrawi.h, Ove Kaaven; d3d8caps.h, Jason Edmeades;
+     d3dtypes.h and d3dcaps.h, Peter Hunnisett). They were read from
+     MinGW-w64 v11.0.0, the release ASSUMED to match the compiler the
+     files name ("GCC: (i686-posix-dwarf-rev1, Built by MinGW-Builds
+     project) 13.1.0"); the toolchain's other headers used, such as
+     windows.h, initguid.h and GL/gl.h, are public domain.
+     vmhal9x/tray/tray3d.c line 1, vmhal9x/vesa/vesamode.c line 1,
+     vmhal9x/d3d.c line 28 and vmhal9x/mesa3d_nuked.c line 27 include
+     <initguid.h>, which turns the headers' DEFINE_GUID lines into data:
+     measured, VMHAL9X.DLL holds the 17 interface identifiers of ddraw.h
+     and 10 of ddrawi.h, TRAY3D.EXE and VESAMODE.EXE the 17 of ddraw.h,
+     each once; VMHAL486.DLL and VMDISP9X.DLL hold none. vmhal9x/osmesa.h
+     (lines 4-9: constants only, "Based on Mesa3D/Mesa9x 21.3.9", no
+     notice) is in the MIT tree. Taken as stated (MIT) because: only
+     header material reaches the files, the GUIDs (16-byte identifiers of
+     Microsoft's DirectDraw interfaces) and declarations, constants,
+     structure layouts and macros; LGPL-2.1 section 5 says of such use:
+     "If such an object file uses only numerical parameters, data
+     structure layouts and accessors, and small macros and small inline
+     functions (ten lines or less in length), then the use of the object
+     file is unrestricted, regardless of whether it is legally a
+     derivative work."; no Wine library is linked (the files import only
+     Windows' own DLLs). No LGPL licence enters the expression.
+
+  4. libgcc in the MinGW-built files (the .dll and .exe files). The files
+     were built by GCC ("GCC: (i686-posix-dwarf-rev1, Built by MinGW-Builds
+     project) 13.1.0" in each) and link libgcc statically (vmhal9x/Makefile
+     lines 51 and 56: "-lgcc"); they import only Windows' own DLLs.
+     Unclear: which libgcc routines the files contain. Evidence (measured
+     for this index): VMDISP9X.DLL holds libgcc's ___chkstk_ms, the stack
+     probe of libgcc/config/i386/cygwin.S, at file offset 0x5a50; nocrt
+     defines no such routine; no other of the five files holds it. In
+     each file the number of "GCC: (i686-posix-dwarf-rev1 ..." idents (9,
+     20, 19, 8 and 10 for VMDISP9X.DLL, VMHAL9X.DLL, VMHAL486.DLL,
+     TRAY3D.EXE and VESAMODE.EXE) equals the number of C objects
+     vmhal9x/Makefile lines 97-112 link into it, so no other C-compiled
+     libgcc object is linked; that libgcc's C objects carry that ident is
+     ASSUMED. UNEMU.TXT lines 170-175 and README.unemu.md lines 197-202
+     report the same one routine. Taken as stated because libgcc is
+     GPL-3.0-or-later WITH GCC-exception-3.1, whose exception permits
+     conveying target code made with the runtime library "under terms of
+     your choice"; it adds no condition to these files and is not part of
+     the expression.
+
+  5. nocrt's licence statements. Unclear: nocrt states two licences, and
+     one of its files a third origin. Evidence: vmhal9x/nocrt/licence.txt:
+     MIT No Attribution, Copyright 2022 Jaroslav Hensl;
+     vmhal9x/nocrt/README.md line 95: "All code in this repository is
+     under Public Domain."; vmhal9x/nocrt/nocrt_math.c lines 2-3: "This
+     file has no copyright assigned and is placed in the Public Domain.
+     This file is part of the mingw-w64 runtime package." (also UNEMU.TXT
+     lines 140-144). Taken as stated: nocrt is MIT-0, the stricter of its
+     two statements and the one its licence file makes; both are
+     permissive and ask for no notice; nocrt_math.c carries no licence and
+     no condition and is not part of the expression.
+
+  6. Which vmhal9x revision built the five upstream programs. Unclear:
+     upstream's release names no commit for its binaries. (The eight
+     driver files are the fork's builds; vmdisp9x/unemu/BUILD.md lines
+     3-48 say unemu/build.sh rebuilds them byte for byte with the
+     toolchain unemu/toolchain.nix pins; they were not rebuilt for this
+     index.) Evidence: the five files' version 4.8.2025.98 is vmhal9x's
+     build number, the commit count of its main branch (vmhal9x/Makefile
+     line 25); the 98th commit is b63c7a0d of 2025-07-29, the day
+     upstream's release was published (vmdisp9x/unemu/BUILD.md lines
+     76-80 and SOURCES.txt lines 6-8 say the same). Taken as stated
+     because the licences above oblige no source; the source archive
+     carries this revision as the best match.
+
+  7. The CPUID check in every .DRV. Unclear: the terms of the code
+     drv_is_p2() was adapted from. Evidence: vmdisp9x/drvlib.c lines
+     153-197, drv_is_p2(), with the comment (lines 155-156) "CPUID
+     detection from:
+https://www.prowaretech.com/articles/current/assembly/x86/check-for-cpuid-support";
+     the article's terms are not known (UNEMU.TXT lines 98-100,
+     README.unemu.md lines 168-170); the function is upstream's (drvlib.c
+     at 739eb722), called by dddrv.c line 600 and control.c line 227, and
+     drvlib.obj is in every .DRV link (vmdisp9x/makefile lines 275, 343,
+     411, 479). drvlib.c carries no notice. Taken as stated (MIT, the
+     tree's LICENSE) because: the code is the standard test that Intel
+     documents for these CPUs (toggle EFLAGS bit 21, then CPUID leaf 1),
+     about 30 instructions of inline assembly, with this driver's own
+     feature mask (MMX and FXSR, line 177) and return convention.
+
+  8. The icons of TRAY3D.EXE and VESAMODE.EXE. Unclear: who made the
+     pictures. Evidence: vmhal9x/tray/tray3d.rc lines 15-20 embed
+     computer.ico, monred.ico, mongreen.ico and mongray.ico, and
+     vmhal9x/vesa/vesamode.rc line 14 embeds resolution.ico; none
+     carries a notice (UNEMU.TXT
+     lines 168-170). Taken as stated (MIT) because they are files of the
+     MIT vmhal9x repository, with no other claim known; they are taken
+     down at a rights holder's request.
+
+  9. Minor provenance notes. Unclear: the rights in material that names
+     an outside source or shows other software, without a notice of its
+     own. Evidence: vmdisp9x/vmware/svga_ver.h line 13,
+     "/* constants from linux driver */" (the vmwgfx driver's limits,
+     lines 14-25; included by vxd_svga.c, vxd_svga_cb.c and
+     vxd_svga_mem.c, in VMWSMINI.VXD only); vmhal9x/docs/dxdiag.png and
+     dxdiag_ddi8.png and vmdisp9x/docs/font-bug.png,
+     vesa-dos-window.png and vesa-update-modes.png in SOURCE.TAR are
+     screenshots of Windows, documents of the two repositories with no
+     licence stated other than theirs. Taken as stated (MIT) because:
+     svga_ver.h holds a version date and numbers only, no code; the
+     screenshots are documentation in the MIT repositories, not part of
+     any program, and are taken down at a rights holder's request.
+
+  10. Pieces of Wine and Wine9x in vmhal9x (VMHAL9X.DLL and SOURCE.TAR).
+     Unclear: whether the GNU Lesser General Public License, version 2.1
+     or later, of Wine and of Wine9x (Wine's Direct3D port to Windows 9x)
+     reaches VMHAL9X.DLL and the vmhal9x sources, which take a few pieces
+     from them without their notice. Evidence:
+     - vmhal9x/mesa3d_draw6.c, in MesaLightData() (from line 114): lines
+       166-180 are the comment "Pre-calculate exponent for spot light,
+       comment and algoritm from WINE:" and then Wine's comment of eleven
+       lines ("opengl-ish and d3d-ish spot lights use too different
+       models ... the rather complex calculation."); lines 182-195 compute
+       the spot-light exponent: rho = theta + (phi - theta) / (2 *
+       falloff), raised to at least 0.0001, then exponent = -0.3f /
+       logf(cosf(rho / 2)), cut to at most 128. Wine 9.0's
+       dlls/wined3d/stateblock.c (https://gitlab.winehq.org/wine/wine, tag
+       wine-9.0, read on 2026-12-05) has the same comment at lines
+       2378-2383 and 2386-2390 and the same statements at lines
+       2395-2402; its header names its copyright holders and gives the
+       LGPL-2.1-or-later notice.
+     - vmhal9x/mesa3d.c lines 2729-2731, "WINE: BLEND_BOTHSRCALPHA and
+       BLEND_BOTHINVSRCALPHA are legacy source blending values which are
+       still valid up to d3d9. They should not occur as dest blend
+       values.", are the comment of Wine 9.0's dlls/wined3d/state.c lines
+       540-542 (without its "WINED3D_" prefixes), and lines 2732-2741 map
+       these two values to the same pairs of GL blend factors as
+       state.c lines 543-552. Line 2623, "Note from WINE: D3DSHADE_PHONG
+       in practice is the same as D3DSHADE_GOURAUD in D3D", is the
+       comment of state.c lines 357-358, over the same case labels. Lines
+       1203 and 1237, "/* from wine9x */", mark a one-line condition that
+       skips glBlendFunc for the source factor GL_SRC_COLOR with the
+       destination factor GL_SRC_ALPHA; line 1237 is in the "#else"
+       branch of line 1188's "#if 1", so only line 1203 is compiled.
+     - vmhal9x/mesa3d_chroma.c lines 222-225, above MesaDXT1() (lines
+       226-318): "~ported from Wine9x/surface.c~ Clean a new code, MS has
+       nice documentaion for this:", with the URL of Microsoft's page on
+       textures with alpha channels; MesaDXT3() (lines 320-395) and
+       MesaDXT5() (from line 397) follow the same pattern. Compared with
+       convert_dxt1_a4r4g4b4() and convert_dxt3_a4r4g4b4() of Wine9x's
+       wined3d/surface.c (https://github.com/JHRobotics/wine9x, commit
+       3fbe3fd43e6c9466a9fbb03941e96e2a8c620a7c, lines 2361 and 2549; its
+       header gives the LGPL-2.1-or-later notice): the vmhal9x functions
+       share the loop over 4x4 blocks, the names src_line, dst_line and
+       cmap, the comment "/* Interpolate intermediate colours */" and the
+       order of the steps, which is the DXT decoding Microsoft documents;
+       they write 32-bit pixels with shifts and add colour-key tests,
+       where Wine9x writes 16-bit pixels through lookup tables. What they
+       take is the layout and one comment line, not Wine9x's statements.
+     - vmhal9x/mesa3d_nuked.c lines 47, 50 and 51 include mesa3d.c,
+       mesa3d_draw6.c and mesa3d_chroma.c, and vmhal9x/Makefile line 112
+       links mesa3d_nuked.c into VMHAL9X.DLL only. Measured: the float
+       constants -0.3f and 0.0001f occur once each in VMHAL9X.DLL and in
+       no other file of this disk.
+     - UNEMU.TXT lines 159-164 and README.unemu.md lines 172-176 state
+       these origins.
+     Taken as stated (MIT, the licence of vmhal9x) because: this is a de
+     minimis judgement. What reaches VMHAL9X.DLL from Wine is four
+     statements that carry out one formula and two clamps, the mapping of
+     two legacy blend values onto GL factors, a shared case label and a
+     one-line condition: a few compiled statements in a 386048-byte
+     library. The copied prose is comments, in SOURCE.TAR only. The DXT
+     functions were written anew (line 223) and share with Wine9x only
+     their layout and one comment line. None of this is a substantial
+     part of Wine or of Wine9x, so the set does not take VMHAL9X.DLL or
+     the vmhal9x sources as a work based on either, and LGPL-2.1-or-later
+     is not part of the expression. They are taken down at a rights
+     holder's request.
+
+The licence texts
+  MIT: LICENSE.TXT on the disk (also in UNEMU.TXT, lines 177-196).
+  MIT-0, the licence of nocrt (vmhal9x/nocrt/licence.txt), and the
+  Unlicense, the licence of regex-nocrt (vmhal9x/regex/LICENSE), follow,
+  unmodified; then the notice of the SGI Free Software License B,
+  Version 2.0, for the GLU code in VMHAL9X.DLL and SOURCE.TAR, as GLU's
+  src/libutil/project.c gives it (lines 2-28, without the comment
+  markers).
+
+------------------------------------------------------------------------------
+MIT-0 (nocrt, vmhal9x/nocrt/licence.txt)
+------------------------------------------------------------------------------
+
+MIT No Attribution
+
+Copyright 2022 Jaroslav Hensl <emulator@emulace.cz>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+
+------------------------------------------------------------------------------
+Unlicense (regex-nocrt, vmhal9x/regex/LICENSE)
+------------------------------------------------------------------------------
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+
+------------------------------------------------------------------------------
+SGI-B-2.0 (GLU, src/libutil/project.c lines 2-28; mesa3d_matrix.c)
+------------------------------------------------------------------------------
+
+SGI FREE SOFTWARE LICENSE B (Version 2.0, Sept. 18, 2008)
+Copyright (C) 1991-2000 Silicon Graphics, Inc. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice including the dates of first publication and
+either this permission notice or a reference to
+http://oss.sgi.com/projects/FreeB/
+shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+SILICON GRAPHICS, INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Except as contained in this notice, the name of Silicon Graphics, Inc.
+shall not be used in advertising or otherwise to promote the sale, use or
+other dealings in this Software without prior written authorization from
+Silicon Graphics, Inc.
